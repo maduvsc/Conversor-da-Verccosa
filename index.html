@@ -1,0 +1,225 @@
+<!--  
+  🌸 Projeto: Conversor da Verçcosa 2.0  
+  💅 Criado por: Madu Verçcosa  
+  📅 Outubro de 2025  
+  💖 Descrição: Conversor de moedas e temperaturas com som, animações e estilo rosa pastel aesthetic.  
+-->
+
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conversor da Verçcosa 💖</title>
+
+  <!-- Fonte e estilo base -->
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(180deg, #ffeaf5, #fff5fa);
+      color: #8a4d68;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+      transition: background 0.5s ease;
+    }
+
+```
+h1 {
+  color: #ff7fbf;
+  text-shadow: 1px 1px 2px #ffb6d9;
+  margin-bottom: 20px;
+  animation: fadeIn 1s ease-in-out;
+}
+
+.container {
+  background: #fff5fa;
+  border-radius: 25px;
+  padding: 30px 35px;
+  box-shadow: 0 5px 15px rgba(255, 140, 170, 0.25);
+  width: 350px;
+  animation: slideIn 0.8s ease;
+}
+
+label {
+  display: block;
+  margin-top: 12px;
+  font-weight: 500;
+}
+
+select, input {
+  margin-top: 8px;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid #ffc1dc;
+  width: 100%;
+  font-size: 15px;
+  outline: none;
+  transition: box-shadow 0.3s ease;
+}
+
+select:focus, input:focus {
+  box-shadow: 0 0 5px #ffb3d1;
+}
+
+button {
+  margin-top: 18px;
+  background: #ff9fcf;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 15px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+
+button:hover {
+  background: #ff7fbf;
+  transform: scale(1.05);
+}
+
+.resultado {
+  margin-top: 25px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #a84e7d;
+  min-height: 30px;
+  animation: fadeIn 0.5s ease;
+}
+
+footer {
+  margin-top: 30px;
+  font-size: 13px;
+  color: #b57392;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+```
+
+  </style>
+</head>
+<body>
+  <h1>Conversor da Verçcosa 💖</h1>
+
+  <div class="container">
+    <!-- 💅 Escolher tipo de conversão -->
+    <label for="tipoConversao">Tipo de conversão:</label>
+    <select id="tipoConversao" onchange="atualizarCampos()">
+      <option value="moeda">Moeda 💵</option>
+      <option value="temperatura">Temperatura 🌡️</option>
+    </select>
+
+```
+<!-- 💅 Campo para valor -->
+<label for="valor">Digite o valor:</label>
+<input type="number" id="valor" placeholder="Ex: 100" />
+
+<!-- 💅 Opções extras de moeda -->
+<div id="opcoesMoeda">
+  <label for="deMoeda">De:</label>
+  <select id="deMoeda">
+    <option value="BRL">Real (BRL)</option>
+    <option value="USD">Dólar (USD)</option>
+    <option value="EUR">Euro (EUR)</option>
+    <option value="GBP">Libra (GBP)</option>
+  </select>
+
+  <label for="paraMoeda">Para:</label>
+  <select id="paraMoeda">
+    <option value="USD">Dólar (USD)</option>
+    <option value="BRL">Real (BRL)</option>
+    <option value="EUR">Euro (EUR)</option>
+    <option value="GBP">Libra (GBP)</option>
+  </select>
+</div>
+
+<!-- 💅 Botão -->
+<button onclick="converter()">Converter 💖</button>
+
+<!-- 💅 Resultado -->
+<div class="resultado" id="resultado"></div>
+```
+
+  </div>
+
+  <footer>Feito com amor 💖 por <b>Verçcosa</b></footer>
+
+<audio id="clickSound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c2b0e7b23a.mp3?filename=button-click-124467.mp3"></audio>
+
+  <script>
+    // 🌸 Atualiza os campos visíveis conforme o tipo de conversão
+    function atualizarCampos() {
+      const tipo = document.getElementById("tipoConversao").value;
+      const opcoesMoeda = document.getElementById("opcoesMoeda");
+      opcoesMoeda.style.display = (tipo === "moeda") ? "block" : "none";
+    }
+
+    // 💖 Função principal da Verçcosa
+    function converter() {
+      const tipo = document.getElementById("tipoConversao").value;
+      const valor = parseFloat(document.getElementById("valor").value);
+      const resultado = document.getElementById("resultado");
+      const som = document.getElementById("clickSound");
+
+      som.play(); // 🎵 Som fofo ao clicar
+
+      if (isNaN(valor)) {
+        resultado.textContent = "Por favor, insira um valor válido 💅";
+        return;
+      }
+
+      if (tipo === "moeda") {
+        const de = document.getElementById("deMoeda").value;
+        const para = document.getElementById("paraMoeda").value;
+
+        // 🌍 Taxas de câmbio fictícias (pode ajustar se quiser)
+        const taxas = {
+          BRL: { USD: 0.18, EUR: 0.16, GBP: 0.14 },
+          USD: { BRL: 5.6, EUR: 0.88, GBP: 0.76 },
+          EUR: { BRL: 6.2, USD: 1.14, GBP: 0.86 },
+          GBP: { BRL: 7.1, USD: 1.32, EUR: 1.17 }
+        };
+
+        if (de === para) {
+          resultado.textContent = "Selecione moedas diferentes 💸";
+          return;
+        }
+
+        const taxa = taxas[de][para];
+        const convertido = valor * taxa;
+        resultado.textContent = `${valor.toFixed(2)} ${de} = ${convertido.toFixed(2)} ${para}`;
+      } 
+      
+      else if (tipo === "temperatura") {
+        // 🌡️ Conversões entre Celsius, Fahrenheit e Kelvin
+        const celsius = valor;
+        const fahrenheit = (celsius * 9 / 5) + 32;
+        const kelvin = celsius + 273.15;
+        resultado.innerHTML = `
+          🌷 ${celsius.toFixed(1)}°C = ${fahrenheit.toFixed(1)}°F = ${kelvin.toFixed(2)}K
+        `;
+      }
+    }
+
+    // Inicializa corretamente
+    atualizarCampos();
+  </script>
+
+</body>
+</html>
